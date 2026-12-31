@@ -74,7 +74,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* =========================================
        KharidiX Signature Brand Theme (Deep Violet-Indigo & Vibrant Amber-Orange)
@@ -109,6 +109,8 @@
       --radius-md: 14px;
       --radius-lg: 22px;
       --radius-xl: 28px;
+      --kx-grad: linear-gradient(135deg, #120636 0%, #4c1d95 45%, #7c3aed 72%, #120636 100%);
+      --kx-x-grad: linear-gradient(135deg, #ea580c 0%, #f97316 42%, #fbbf24 78%, #ea580c 100%);
     }
 
     [data-theme="dark"] {
@@ -137,6 +139,8 @@
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
       --shadow-md: 0 18px 40px -10px rgba(0, 0, 0, 0.55);
       --shadow-lg: 0 32px 68px -16px rgba(0, 0, 0, 0.82);
+      --kx-grad: linear-gradient(135deg, #ffffff 0%, #ddd6fe 45%, #a78bfa 75%, #ffffff 100%);
+      --kx-x-grad: linear-gradient(135deg, #fb923c 0%, #fbbf24 50%, #f97316 100%);
     }
 
     /* =========================================
@@ -198,7 +202,7 @@
     .section {
       padding: 6rem 0;
       position: relative;
-      scroll-margin-top: 88px;
+      scroll-margin-top: 92px;
     }
 
     .section-alt {
@@ -253,32 +257,33 @@
     }
 
     /* =========================================
-       KharidiX Signature Brand Lockup (Enlarged & Sharp)
+       KharidiX Stylish Wave ("Tarang") Brand Lockup
        ========================================= */
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.85rem;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      gap: 0.95rem;
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
       flex-shrink: 0;
     }
 
     .brand-mark {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
       background: #ffffff;
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
       padding: 5px;
       display: grid;
       place-items: center;
-      box-shadow: 0 8px 20px rgba(36, 7, 84, 0.14);
+      box-shadow: 0 10px 24px rgba(76, 29, 149, 0.16);
       flex-shrink: 0;
-      transition: transform 0.25s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .brand:hover .brand-mark {
-      transform: scale(1.04) rotate(-2deg);
+      transform: scale(1.06) rotate(-3deg);
+      box-shadow: 0 14px 28px rgba(249, 115, 22, 0.24);
     }
 
     .brand-wordmark {
@@ -288,25 +293,94 @@
     }
 
     .brand-title {
-      font-size: 1.88rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      color: var(--text);
-    }
-
-    .brand-title .x-accent {
-      background: linear-gradient(135deg, #f97316, #fbbf24);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.28rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      padding: 2px 0;
     }
 
     .brand-sub {
-      font-size: 0.64rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.67rem;
       font-weight: 700;
-      letter-spacing: 0.13em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 3px;
+    }
+
+    /* Flowing Wave ("Tarang") Animation for KharidiX Letters */
+    .kx-wave {
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .kx-wave .ch {
+      display: inline-block;
+      background-image: var(--kx-grad);
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: tarangWave 2.5s ease-in-out infinite, kxShimmer 4.8s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.11s), calc(var(--i) * 0.11s);
+      will-change: transform, background-position;
+      transform-origin: center bottom;
+    }
+
+    .kx-wave .ch.x-char {
+      background-image: var(--kx-x-grad);
+      background-size: 220% 220%;
+      font-weight: 900;
+      margin-left: 1px;
+      filter: drop-shadow(0 4px 12px rgba(249, 115, 22, 0.34));
+    }
+
+    @keyframes tarangWave {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+      }
+      25% {
+        transform: translateY(-4.5px) rotate(-1.8deg) scale(1.03);
+      }
+      50% {
+        transform: translateY(2px) rotate(1deg) scale(0.99);
+      }
+      75% {
+        transform: translateY(-1.8px) rotate(1.2deg) scale(1.015);
+      }
+    }
+
+    @keyframes tarangWaveHero {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+      }
+      25% {
+        transform: translateY(-8px) rotate(-2deg) scale(1.035);
+      }
+      50% {
+        transform: translateY(3px) rotate(1.2deg) scale(0.99);
+      }
+      75% {
+        transform: translateY(-3px) rotate(1.4deg) scale(1.015);
+      }
+    }
+
+    @keyframes kxShimmer {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .kx-wave .ch {
+        animation: none;
+      }
     }
 
     /* =========================================
@@ -393,26 +467,26 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      height: 82px;
+      height: 88px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.2rem;
       list-style: none;
       background: var(--nav-pill-bg);
       border: 1px solid var(--border);
-      padding: 0.32rem;
+      padding: 0.3rem;
       border-radius: 999px;
     }
 
     .nav-links a {
-      font-size: 0.87rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--text-muted);
       transition: all 0.2s ease;
-      padding: 0.45rem 0.85rem;
+      padding: 0.44rem 0.78rem;
       border-radius: 999px;
       white-space: nowrap;
       display: block;
@@ -520,34 +594,36 @@
       50% { transform: scale(1.28); opacity: 0.75; }
     }
 
-    /* Prominent Large Hero Title for KharidiX */
+    /* Grand Hero Display Brand Title with Tarang Wave */
     .hero-brand-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(3.5rem, 7.2vw, 5.5rem);
-      font-weight: 800;
-      line-height: 0.98;
-      letter-spacing: -0.045em;
-      color: var(--text);
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(3.8rem, 7.6vw, 5.8rem);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
       margin-bottom: 0.75rem;
       display: flex;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 0.65rem;
+      gap: 0.75rem;
     }
 
-    .hero-brand-title .x-hero {
-      background: linear-gradient(135deg, #f97316 0%, #fb923c 55%, #fbbf24 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 18px rgba(249, 115, 22, 0.25));
+    .hero-brand-title .kx-wave .ch {
+      animation-name: tarangWaveHero, kxShimmer;
+      animation-duration: 2.7s, 4.8s;
+    }
+
+    .hero-brand-title .kx-wave .ch.x-char {
+      filter: drop-shadow(0 8px 22px rgba(249, 115, 22, 0.34));
     }
 
     .hero-brand-pill {
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 0.35rem 0.85rem;
+      padding: 0.38rem 0.9rem;
       border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary);
@@ -1610,7 +1686,7 @@
     /* =========================================
        Responsive Rules
        ========================================= */
-    @media (max-width: 1180px) {
+    @media (max-width: 1220px) {
       .nav-links {
         display: none;
       }
@@ -1642,12 +1718,17 @@
       }
 
       .brand-title {
-        font-size: 1.55rem;
+        font-size: 1.75rem;
       }
 
       .brand-mark {
-        width: 44px;
-        height: 44px;
+        width: 46px;
+        height: 46px;
+      }
+
+      .brand-sub {
+        font-size: 0.58rem;
+        letter-spacing: 0.1em;
       }
 
       .pricing-grid,
@@ -1681,7 +1762,7 @@
       <a href="#top" class="brand" aria-label="KharidiX Smart POS & Business Platform">
         <span class="brand-mark">
           <!-- Custom KharidiX Shopping Bag + Growth Bars + Sparkle Emblem -->
-          <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="kxViolet" x1="10" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#6d28d9" />
@@ -1704,7 +1785,9 @@
           </svg>
         </span>
         <span class="brand-wordmark">
-          <span class="brand-title">Kharidi<span class="x-accent">X</span></span>
+          <span class="brand-title kx-wave" aria-label="KharidiX">
+            <span class="ch" style="--i:0">K</span><span class="ch" style="--i:1">h</span><span class="ch" style="--i:2">a</span><span class="ch" style="--i:3">r</span><span class="ch" style="--i:4">i</span><span class="ch" style="--i:5">d</span><span class="ch" style="--i:6">i</span><span class="ch x-char" style="--i:7">X</span>
+          </span>
           <span class="brand-sub">Smart POS &amp; Business Platform</span>
         </span>
       </a>
@@ -1767,7 +1850,9 @@
           <span class="india-tag"><span class="live-dot"></span> Start 3-Day Full Trial @ ₹2 • Zero Limits</span>
 
           <div class="hero-brand-title">
-            <span>Kharidi<span class="x-hero">X</span></span>
+            <span class="kx-wave" aria-label="KharidiX">
+              <span class="ch" style="--i:0">K</span><span class="ch" style="--i:1">h</span><span class="ch" style="--i:2">a</span><span class="ch" style="--i:3">r</span><span class="ch" style="--i:4">i</span><span class="ch" style="--i:5">d</span><span class="ch" style="--i:6">i</span><span class="ch x-char" style="--i:7">X</span>
+            </span>
             <span class="hero-brand-pill">Smart POS Platform</span>
           </div>
 
@@ -2442,7 +2527,7 @@
         <div>
           <a href="#top" class="brand" style="margin-bottom:0.95rem;">
             <span class="brand-mark">
-              <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M22 18C22 12.5 26.5 8 32 8C37.5 8 42 12.5 42 18" stroke="#4c1d95" stroke-width="4.5" stroke-linecap="round"/>
                 <path d="M16 18H46C48.5 18 50.5 20 50.2 22.5L47.5 48C47.2 51.2 44.5 53.5 41.3 53.5H20.7C17.5 53.5 14.8 51.2 14.5 48L11.8 22.5C11.5 20 13.5 18 16 18Z" stroke="#4c1d95" stroke-width="4.5" stroke-linejoin="round"/>
                 <path d="M22 23V37L34 24" fill="#4c1d95"/>
@@ -2455,7 +2540,9 @@
               </svg>
             </span>
             <span class="brand-wordmark">
-              <span class="brand-title">Kharidi<span class="x-accent">X</span></span>
+              <span class="brand-title kx-wave" aria-label="KharidiX">
+                <span class="ch" style="--i:0">K</span><span class="ch" style="--i:1">h</span><span class="ch" style="--i:2">a</span><span class="ch" style="--i:3">r</span><span class="ch" style="--i:4">i</span><span class="ch" style="--i:5">d</span><span class="ch" style="--i:6">i</span><span class="ch x-char" style="--i:7">X</span>
+              </span>
               <span class="brand-sub">Smart POS &amp; Business Platform</span>
             </span>
           </a>
