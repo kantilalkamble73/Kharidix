@@ -1,0 +1,745 @@
+KharidiX — Smart POS & Business Platform | GST Billing & Accounting
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KharidiX — Smart POS & Business Platform | GST Billing, Inventory & Accounting Software</title>
+  <meta name="description" content="KharidiX is India's Smart POS & Business Platform for GST Billing, Fast Barcode POS Terminal, Multi-Branch Inventory Sync, WhatsApp Invoicing & Cloud Accounting. Start your 3-Day Full Trial for just ₹2." />
+  <meta name="keywords" content="KharidiX, KharidiX POS, KharidiX Billing Software, Smart POS & Business Platform, GST Billing Software India, Retail POS Terminal, Barcode Billing App, Inventory Management Software, WhatsApp Billing India, Cloud Accounting Software, Shop Billing App Maharashtra, Solapur POS Software" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="author" content="Kantilal Kamble, Nirmal Bhivsane, Rohini Kore, Dharmanath Kadam" />
+  <meta name="theme-color" content="#260859" />
+
+  <!-- Open Graph / Social Sharing Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KharidiX — Smart POS & Business Platform" />
+  <meta property="og:description" content="Start with our 3-Day Full Trial for just ₹2. Unlimited Products & Invoices, Fast POS Terminal, Multi-Branch Sync & WhatsApp Billing." />
+  <meta property="og:site_name" content="KharidiX" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KharidiX — Smart POS & Business Platform" />
+  <meta name="twitter:description" content="Smart GST Billing, Fast POS Terminal, Multi-Branch Inventory Sync & WhatsApp Billing for Indian Businesses." />
+
+  <!-- Schema.org Structured Data for Google Search Console Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KharidiX",
+    "alternateName": "KharidiX Smart POS & Business Platform",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Windows, Android, iOS",
+    "description": "Smart POS & Business Platform for GST Billing, Fast Barcode POS Terminal, Multi-Branch Inventory Sync, WhatsApp Billing & Accounting in India.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "3-Day Trial",
+        "price": "2",
+        "priceCurrency": "INR"
+      },
+      {
+        "@type": "Offer",
+        "name": "1 Month Plan",
+        "price": "299",
+        "priceCurrency": "INR"
+      },
+      {
+        "@type": "Offer",
+        "name": "3 Months Plan",
+        "price": "799",
+        "priceCurrency": "INR"
+      },
+      {
+        "@type": "Offer",
+        "name": "6 Months Plan",
+        "price": "1500",
+        "priceCurrency": "INR"
+      }
+    ],
+    "founder": [
+      { "@type": "Person", "name": "Kantilal Kamble" },
+      { "@type": "Person", "name": "Nirmal Bhivsane" },
+      { "@type": "Person", "name": "Rohini Kore" },
+      { "@type": "Person", "name": "Dharmanath Kadam" }
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Jalihal, Tal. Mangalwedha",
+      "addressRegion": "Solapur, Maharashtra",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================
+       KharidiX Signature Brand Theme (Deep Violet-Indigo & Vibrant Amber-Orange)
+       ========================================= */
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f9f8fc;
+      --surface: #ffffff;
+      --surface-elevated: #f3f0fa;
+      --text: #140836;
+      --text-muted: #524b6b;
+      --border: #e5e0f2;
+      --primary: #4c1d95;
+      --primary-deep: #240754;
+      --primary-bright: #6d28d9;
+      --primary-soft: rgba(109, 40, 217, 0.09);
+      --accent: #f97316;
+      --accent-amber: #fb923c;
+      --accent-soft: rgba(249, 115, 22, 0.12);
+      --secondary: #059669;
+      --secondary-soft: rgba(5, 150, 105, 0.1);
+      --whatsapp: #16a34a;
+      --nav-bg: rgba(255, 255, 255, 0.9);
+      --grid-line: rgba(36, 7, 84, 0.04);
+      --glow: 0 0 85px rgba(109, 40, 217, 0.18);
+      --shadow-sm: 0 2px 6px rgba(20, 8, 54, 0.04);
+      --shadow-md: 0 16px 36px -8px rgba(20, 8, 54, 0.09);
+      --shadow-lg: 0 32px 64px -14px rgba(20, 8, 54, 0.2);
+      --radius-md: 14px;
+      --radius-lg: 24px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #080514;
+      --bg-alt: #0f0a24;
+      --surface: #150f30;
+      --surface-elevated: #1f1745;
+      --text: #f8f7fc;
+      --text-muted: #a89ec9;
+      --border: #2a2054;
+      --primary: #8b5cf6;
+      --primary-deep: #1e0b4b;
+      --primary-bright: #a78bfa;
+      --primary-soft: rgba(139, 92, 246, 0.16);
+      --accent: #fb923c;
+      --accent-amber: #f97316;
+      --accent-soft: rgba(251, 146, 60, 0.16);
+      --secondary: #10b981;
+      --secondary-soft: rgba(16, 185, 129, 0.16);
+      --whatsapp: #22c55e;
+      --nav-bg: rgba(8, 5, 20, 0.9);
+      --grid-line: rgba(255, 255, 255, 0.03);
+      --glow: 0 0 90px rgba(139, 92, 246, 0.26);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 16px 36px -8px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 32px 64px -14px rgba(0, 0, 0, 0.8);
+    }
+
+    /* =========================================
+       Base & Reset
+       ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    .section-alt {
+      background-color: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3.75rem;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 1.05rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(109, 40, 217, 0.25);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.05rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       KharidiX Signature Brand Lockup
+       ========================================= */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 4px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(36, 7, 84, 0.14);
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-title {
+      font-size: 1.52rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .brand-title .x-accent {
+      background: linear-gradient(135deg, #f97316, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* =========================================
+       Premium Buttons
+       ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.7rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      min-height: 48px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2b0966 0%, #5b21b6 55%, #f97316 140%);
+      background-size: 180% 180%;
+      color: #ffffff;
+      box-shadow: 0 10px 26px -4px rgba(76, 29, 149, 0.48);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -4px rgba(109, 40, 217, 0.55);
+      background-position: right center;
+    }
+
+    .btn-trial {
+      background: linear-gradient(135deg, #ea580c, #f97316, #fb923c);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -4px rgba(249, 115, 22, 0.45);
+    }
+
+    .btn-trial:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px -4px rgba(249, 115, 22, 0.58);
+      filter: brightness(1.04);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -4px rgba(22, 163, 74, 0.42);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       Navigation Bar
+       ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s;
+      padding: 0.35rem 0.55rem;
+      border-radius: 8px;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .mobile-toggle {
+      display: none;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding: 1.25rem 4% 1.75rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a.nav-item {
+      padding: 0.65rem 0;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* =========================================
+       Hero Section & Grand Brand Showcase
+       ========================================= */
+    .hero {
+      padding: 5.25rem 0 6.25rem;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        radial-gradient(circle at 82% 18%, rgba(109, 40, 217, 0.16), transparent 45%),
+        radial-gradient(circle at 14% 78%, rgba(249, 115, 22, 0.14), transparent 42%);
+      background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .india-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 1.05rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1.35rem;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.24);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 0.75; }
+    }
+
+    .hero-brand-kicker {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.85rem, 5.6vw, 4.45rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.35rem;
+    }
+
+    .highlight {
+      background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 48%, #f97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    [data-theme="dark"] .highlight {
+      background: linear-gradient(135deg, #a78bfa 0%, #c084fc 48%, #fb923c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p {
+      font-size: 1.13rem;
+      color: var(--text-muted);
+      margin-bottom: 2.15rem;
+      max-width: 560px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .trust-item strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .trust-item span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Animated Live App Demo Preview Card */
+    .app-preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg), var(--glow);
+      overflow: hidden;
+      transition: transform 0.35s ease;
+    }
+
+    .app-preview-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .preview-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.95rem 1.35rem;
+      background: var(--surface-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .preview-launch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #2b0966, #6d28d9);
+      padding: 0.34rem 0.95rem;
+      border-radius: 999px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(76, 29, 149, 0.35);
+    }
+
+    .preview-launch-pill:hover {
+      transform: scale(1.04);
+    }
+
+    .preview-body {
+      padding: 1.65rem;
+      position: relative;
+    }
+
+    .scan-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--accent-soft);
+      border: 1px solid rgba(249, 115, 22, 0.28);
+      border-radius: 10px;
+      padding: 0.55rem 0.9rem;
+      margin-bottom: 1.15rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scan-beam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 45px;
+      background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.32), transparent);
+      animation: sweep 2.4s infinite linear;
+    }
+
+    @keyframes sweep {
+      0% { left: -50px; }
+      100% { left: 105%; }
+    }
+
+    .invoice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.95rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .status-paid {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .invoice-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .invoice-table th {
+      text-align: left;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .invoice-table td {
+      padding: 0.68rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .invoice-table td:last-child,
+    .invoice-table th:last-child {
+      text-align: right;
+    }
+
+    .invoice-summary {
+      background: var(--bg-alt);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+      font-size: 0.88rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+    }
+
+    .summary-row.total {
+      border-top: 1px solid var(--border);
+      padding-top: 0.58rem;
+      margin-top: 0.22rem;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    /* =========================================
+       Visual Product Tour Showcase
+       ========================================= */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .showcase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .showcase-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .showcase-img-wrap {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: var(--surface-elevated);
+    }
