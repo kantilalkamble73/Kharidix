@@ -73,6 +73,7 @@
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* =========================================
@@ -80,42 +81,47 @@
        ========================================= */
     :root {
       --bg: #ffffff;
-      --bg-alt: #f9f8fc;
+      --bg-alt: #f7f6fb;
       --surface: #ffffff;
-      --surface-elevated: #f3f0fa;
-      --text: #140836;
-      --text-muted: #524b6b;
-      --border: #e5e0f2;
+      --surface-elevated: #f2eefb;
+      --text: #120830;
+      --text-muted: #564f6e;
+      --border: #e6e1f4;
+      --border-strong: #d3cbe8;
       --primary: #4c1d95;
-      --primary-deep: #240754;
+      --primary-deep: #220650;
       --primary-bright: #6d28d9;
-      --primary-soft: rgba(109, 40, 217, 0.09);
+      --primary-soft: rgba(109, 40, 217, 0.08);
       --accent: #f97316;
       --accent-amber: #fb923c;
-      --accent-soft: rgba(249, 115, 22, 0.12);
+      --accent-soft: rgba(249, 115, 22, 0.11);
       --secondary: #059669;
       --secondary-soft: rgba(5, 150, 105, 0.1);
       --whatsapp: #16a34a;
-      --nav-bg: rgba(255, 255, 255, 0.9);
-      --grid-line: rgba(36, 7, 84, 0.04);
-      --glow: 0 0 85px rgba(109, 40, 217, 0.18);
-      --shadow-sm: 0 2px 6px rgba(20, 8, 54, 0.04);
-      --shadow-md: 0 16px 36px -8px rgba(20, 8, 54, 0.09);
-      --shadow-lg: 0 32px 64px -14px rgba(20, 8, 54, 0.2);
+      --nav-bg: rgba(255, 255, 255, 0.86);
+      --nav-pill-bg: rgba(242, 238, 251, 0.72);
+      --grid-line: rgba(36, 7, 84, 0.035);
+      --glow: 0 20px 80px rgba(109, 40, 217, 0.16);
+      --shadow-sm: 0 2px 8px rgba(18, 8, 48, 0.04);
+      --shadow-md: 0 18px 40px -10px rgba(18, 8, 48, 0.09);
+      --shadow-lg: 0 32px 68px -16px rgba(18, 8, 48, 0.18);
+      --radius-sm: 10px;
       --radius-md: 14px;
-      --radius-lg: 24px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
     }
 
     [data-theme="dark"] {
-      --bg: #080514;
-      --bg-alt: #0f0a24;
-      --surface: #150f30;
-      --surface-elevated: #1f1745;
+      --bg: #070412;
+      --bg-alt: #0d0820;
+      --surface: #130d2b;
+      --surface-elevated: #1b133d;
       --text: #f8f7fc;
-      --text-muted: #a89ec9;
-      --border: #2a2054;
+      --text-muted: #aba2cc;
+      --border: rgba(167, 139, 250, 0.14);
+      --border-strong: rgba(167, 139, 250, 0.28);
       --primary: #8b5cf6;
-      --primary-deep: #1e0b4b;
+      --primary-deep: #1b0a44;
       --primary-bright: #a78bfa;
       --primary-soft: rgba(139, 92, 246, 0.16);
       --accent: #fb923c;
@@ -124,12 +130,13 @@
       --secondary: #10b981;
       --secondary-soft: rgba(16, 185, 129, 0.16);
       --whatsapp: #22c55e;
-      --nav-bg: rgba(8, 5, 20, 0.9);
+      --nav-bg: rgba(7, 4, 18, 0.84);
+      --nav-pill-bg: rgba(27, 19, 61, 0.72);
       --grid-line: rgba(255, 255, 255, 0.03);
-      --glow: 0 0 90px rgba(139, 92, 246, 0.26);
-      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 16px 36px -8px rgba(0, 0, 0, 0.55);
-      --shadow-lg: 0 32px 64px -14px rgba(0, 0, 0, 0.8);
+      --glow: 0 20px 90px rgba(139, 92, 246, 0.24);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 18px 40px -10px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 32px 68px -16px rgba(0, 0, 0, 0.82);
     }
 
     /* =========================================
@@ -152,11 +159,12 @@
       line-height: 1.65;
       transition: background-color 0.3s ease, color 0.3s ease;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     h1, h2, h3, h4 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.15;
+      line-height: 1.14;
       letter-spacing: -0.025em;
     }
 
@@ -177,15 +185,20 @@
       display: block;
     }
 
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
     .container {
       width: 92%;
-      max-width: 1260px;
+      max-width: 1280px;
       margin: 0 auto;
     }
 
     .section {
       padding: 6rem 0;
       position: relative;
+      scroll-margin-top: 88px;
     }
 
     .section-alt {
@@ -196,7 +209,7 @@
 
     .section-header {
       text-align: center;
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto 3.75rem;
     }
 
@@ -207,31 +220,31 @@
       padding: 0.42rem 1.05rem;
       border-radius: 999px;
       background: var(--primary-soft);
-      border: 1px solid rgba(109, 40, 217, 0.25);
+      border: 1px solid var(--border-strong);
       color: var(--primary);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       margin-bottom: 1.05rem;
     }
 
     .section-header h2 {
-      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-size: clamp(2.05rem, 3.9vw, 2.95rem);
       font-weight: 800;
       margin-bottom: 0.9rem;
     }
 
     .section-header p {
       color: var(--text-muted);
-      font-size: 1.08rem;
+      font-size: 1.06rem;
     }
 
     /* Scroll Reveal Animation */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(20px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .reveal.visible {
@@ -240,26 +253,32 @@
     }
 
     /* =========================================
-       KharidiX Signature Brand Lockup
+       KharidiX Signature Brand Lockup (Enlarged & Sharp)
        ========================================= */
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.85rem;
       font-family: 'Plus Jakarta Sans', sans-serif;
+      flex-shrink: 0;
     }
 
     .brand-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
       background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 4px;
+      border: 1px solid var(--border-strong);
+      padding: 5px;
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 16px rgba(36, 7, 84, 0.14);
+      box-shadow: 0 8px 20px rgba(36, 7, 84, 0.14);
       flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .brand:hover .brand-mark {
+      transform: scale(1.04) rotate(-2deg);
     }
 
     .brand-wordmark {
@@ -269,9 +288,9 @@
     }
 
     .brand-title {
-      font-size: 1.52rem;
+      font-size: 1.88rem;
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.04em;
       color: var(--text);
     }
 
@@ -282,12 +301,12 @@
     }
 
     .brand-sub {
-      font-size: 0.62rem;
+      font-size: 0.64rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     /* =========================================
@@ -297,44 +316,45 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.6rem;
-      padding: 0.9rem 1.7rem;
+      gap: 0.58rem;
+      padding: 0.88rem 1.65rem;
       border-radius: var(--radius-md);
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       min-height: 48px;
+      white-space: nowrap;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #2b0966 0%, #5b21b6 55%, #f97316 140%);
+      background: linear-gradient(135deg, #27075e 0%, #5b21b6 58%, #f97316 145%);
       background-size: 180% 180%;
       color: #ffffff;
-      box-shadow: 0 10px 26px -4px rgba(76, 29, 149, 0.48);
+      box-shadow: 0 10px 26px -4px rgba(76, 29, 149, 0.44);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 34px -4px rgba(109, 40, 217, 0.55);
+      box-shadow: 0 16px 34px -4px rgba(109, 40, 217, 0.52);
       background-position: right center;
     }
 
     .btn-trial {
       background: linear-gradient(135deg, #ea580c, #f97316, #fb923c);
       color: #ffffff;
-      box-shadow: 0 10px 24px -4px rgba(249, 115, 22, 0.45);
+      box-shadow: 0 10px 24px -4px rgba(249, 115, 22, 0.42);
     }
 
     .btn-trial:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 32px -4px rgba(249, 115, 22, 0.58);
+      box-shadow: 0 16px 32px -4px rgba(249, 115, 22, 0.56);
       filter: brightness(1.04);
     }
 
     .btn-whatsapp {
       background: linear-gradient(135deg, #16a34a, #059669);
       color: #ffffff;
-      box-shadow: 0 10px 24px -4px rgba(22, 163, 74, 0.42);
+      box-shadow: 0 10px 24px -4px rgba(22, 163, 74, 0.38);
     }
 
     .btn-whatsapp:hover {
@@ -345,7 +365,7 @@
     .btn-outline {
       background: var(--surface);
       color: var(--text);
-      border: 1.5px solid var(--border);
+      border: 1.5px solid var(--border-strong);
       box-shadow: var(--shadow-sm);
     }
 
@@ -356,15 +376,15 @@
     }
 
     /* =========================================
-       Navigation Bar
+       Navigation Bar (Modern SaaS Glass Pill)
        ========================================= */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
       background: var(--nav-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
       border-bottom: 1px solid var(--border);
     }
 
@@ -372,41 +392,50 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 80px;
+      gap: 1rem;
+      height: 82px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 0.25rem;
       list-style: none;
+      background: var(--nav-pill-bg);
+      border: 1px solid var(--border);
+      padding: 0.32rem;
+      border-radius: 999px;
     }
 
     .nav-links a {
-      font-size: 0.92rem;
+      font-size: 0.87rem;
       font-weight: 600;
       color: var(--text-muted);
-      transition: color 0.2s;
-      padding: 0.35rem 0.55rem;
-      border-radius: 8px;
+      transition: all 0.2s ease;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: block;
     }
 
     .nav-links a:hover {
       color: var(--primary);
-      background: var(--primary-soft);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
+      flex-shrink: 0;
     }
 
     .icon-btn {
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text);
       display: grid;
@@ -426,7 +455,7 @@
     .mobile-drawer {
       display: none;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.65rem;
       padding: 1.25rem 4% 1.75rem;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -437,27 +466,27 @@
     }
 
     .mobile-drawer a.nav-item {
-      padding: 0.65rem 0;
+      padding: 0.7rem 0;
       font-weight: 600;
       border-bottom: 1px solid var(--border);
     }
 
     /* =========================================
-       Hero Section & Grand Brand Showcase
+       Hero Section & Grand KharidiX Showcase
        ========================================= */
     .hero {
-      padding: 5.25rem 0 6.25rem;
+      padding: 4.75rem 0 6rem;
       background-image:
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
-        radial-gradient(circle at 82% 18%, rgba(109, 40, 217, 0.16), transparent 45%),
-        radial-gradient(circle at 14% 78%, rgba(249, 115, 22, 0.14), transparent 42%);
-      background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%;
+        radial-gradient(circle at 82% 16%, rgba(109, 40, 217, 0.16), transparent 44%),
+        radial-gradient(circle at 12% 76%, rgba(249, 115, 22, 0.13), transparent 40%);
+      background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100%;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-columns: 1.06fr 0.94fr;
       gap: 3.5rem;
       align-items: center;
     }
@@ -469,12 +498,12 @@
       padding: 0.45rem 1.05rem;
       border-radius: 999px;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-sm);
       color: var(--text);
       font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.3rem;
     }
 
     .live-dot {
@@ -491,23 +520,47 @@
       50% { transform: scale(1.28); opacity: 0.75; }
     }
 
-    .hero-brand-kicker {
+    /* Prominent Large Hero Title for KharidiX */
+    .hero-brand-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      font-size: clamp(3.5rem, 7.2vw, 5.5rem);
       font-weight: 800;
-      letter-spacing: 0.12em;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .hero-brand-title .x-hero {
+      background: linear-gradient(135deg, #f97316 0%, #fb923c 55%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(249, 115, 22, 0.25));
+    }
+
+    .hero-brand-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-      display: block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--border-strong);
+      align-self: center;
     }
 
     .hero-content h1 {
-      font-size: clamp(2.85rem, 5.6vw, 4.45rem);
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
       font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.35rem;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.2rem;
     }
 
     .highlight {
@@ -523,44 +576,65 @@
     }
 
     .hero-content p {
-      font-size: 1.13rem;
+      font-size: 1.08rem;
       color: var(--text-muted);
-      margin-bottom: 2.15rem;
+      margin-bottom: 2rem;
       max-width: 560px;
     }
 
     .hero-cta-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 2.75rem;
+      gap: 0.95rem;
+      margin-bottom: 2.5rem;
     }
 
     .trust-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-      padding-top: 1.75rem;
-      border-top: 1px solid var(--border);
+      gap: 1rem;
+      padding: 1.25rem 1.35rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
     }
 
     .trust-item strong {
       display: block;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.5rem;
+      font-size: 1.25rem;
       font-weight: 800;
+      color: var(--text);
     }
 
     .trust-item span {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
     /* Animated Live App Demo Preview Card */
+    .app-preview-wrap {
+      position: relative;
+    }
+
+    .app-preview-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: calc(var(--radius-xl) + 8px);
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.16), rgba(249, 115, 22, 0.14));
+      filter: blur(26px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
     .app-preview-card {
+      position: relative;
+      z-index: 1;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
       box-shadow: var(--shadow-lg), var(--glow);
       overflow: hidden;
       transition: transform 0.35s ease;
@@ -574,9 +648,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.95rem 1.35rem;
+      padding: 0.9rem 1.35rem;
       background: var(--surface-elevated);
       border-bottom: 1px solid var(--border);
+    }
+
+    .preview-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
     }
 
     .window-dots {
@@ -590,6 +670,13 @@
       border-radius: 50%;
     }
 
+    .terminal-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
     .preview-launch-pill {
       display: inline-flex;
       align-items: center;
@@ -598,7 +685,7 @@
       font-weight: 700;
       color: #ffffff;
       background: linear-gradient(135deg, #2b0966, #6d28d9);
-      padding: 0.34rem 0.95rem;
+      padding: 0.36rem 0.95rem;
       border-radius: 999px;
       transition: all 0.2s;
       box-shadow: 0 4px 12px rgba(76, 29, 149, 0.35);
@@ -609,8 +696,38 @@
     }
 
     .preview-body {
-      padding: 1.65rem;
+      padding: 1.55rem;
       position: relative;
+    }
+
+    .pos-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .pos-kpi-box {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.75rem;
+    }
+
+    .pos-kpi-box span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pos-kpi-box strong {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
     }
 
     .scan-banner {
@@ -621,8 +738,8 @@
       border: 1px solid rgba(249, 115, 22, 0.28);
       border-radius: 10px;
       padding: 0.55rem 0.9rem;
-      margin-bottom: 1.15rem;
-      font-size: 0.8rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.79rem;
       font-weight: 600;
       color: var(--accent);
       position: relative;
@@ -633,8 +750,8 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 45px;
-      background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.32), transparent);
+      width: 48px;
+      background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.34), transparent);
       animation: sweep 2.4s infinite linear;
     }
 
@@ -647,37 +764,41 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 1.15rem;
-      padding-bottom: 0.95rem;
-      border-bottom: 1px dashed var(--border);
+      margin-bottom: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px dashed var(--border-strong);
     }
 
     .status-paid {
       background: var(--secondary-soft);
       color: var(--secondary);
+      border: 1px solid rgba(5, 150, 105, 0.22);
       padding: 0.28rem 0.78rem;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
     }
 
     .invoice-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
-      margin-bottom: 1.15rem;
+      font-size: 0.87rem;
+      margin-bottom: 1.05rem;
     }
 
     .invoice-table th {
       text-align: left;
       color: var(--text-muted);
-      font-weight: 600;
-      padding-bottom: 0.6rem;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      padding-bottom: 0.55rem;
       border-bottom: 1px solid var(--border);
     }
 
     .invoice-table td {
-      padding: 0.68rem 0;
+      padding: 0.65rem 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -688,11 +809,12 @@
 
     .invoice-summary {
       background: var(--bg-alt);
-      padding: 1rem;
+      border: 1px solid var(--border);
+      padding: 0.95rem 1.05rem;
       border-radius: var(--radius-md);
       display: flex;
       flex-direction: column;
-      gap: 0.42rem;
+      gap: 0.4rem;
       font-size: 0.88rem;
     }
 
@@ -703,9 +825,9 @@
     }
 
     .summary-row.total {
-      border-top: 1px solid var(--border);
-      padding-top: 0.58rem;
-      margin-top: 0.22rem;
+      border-top: 1px solid var(--border-strong);
+      padding-top: 0.55rem;
+      margin-top: 0.2rem;
       font-weight: 800;
       font-size: 1.08rem;
       color: var(--text);
@@ -737,9 +859,17 @@
 
     .showcase-img-wrap {
       position: relative;
-      height: 220px;
+      height: 225px;
       overflow: hidden;
       background: var(--surface-elevated);
+    }
+
+    .showcase-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18, 8, 48, 0.28) 0%, transparent 45%);
+      pointer-events: none;
     }
 
     .showcase-img-wrap img {
@@ -757,14 +887,15 @@
       position: absolute;
       top: 14px;
       left: 14px;
-      background: rgba(20, 8, 54, 0.84);
+      z-index: 2;
+      background: rgba(18, 8, 48, 0.88);
       backdrop-filter: blur(8px);
       color: #ffffff;
       font-size: 0.74rem;
       font-weight: 700;
-      padding: 0.32rem 0.85rem;
+      padding: 0.34rem 0.88rem;
       border-radius: 999px;
-      border: 1px solid rgba(251, 146, 60, 0.4);
+      border: 1px solid rgba(251, 146, 60, 0.45);
     }
 
     .showcase-body {
@@ -772,7 +903,7 @@
     }
 
     .showcase-body h3 {
-      font-size: 1.24rem;
+      font-size: 1.22rem;
       margin-bottom: 0.55rem;
     }
 
@@ -787,14 +918,15 @@
     .features-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.85rem;
+      gap: 1.75rem;
     }
 
     .feature-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 2.2rem;
+      padding: 2.15rem;
+      box-shadow: var(--shadow-sm);
       transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     }
 
@@ -805,19 +937,20 @@
     }
 
     .feature-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 15px;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+      border: 1px solid var(--border);
       color: var(--primary);
       display: grid;
       place-items: center;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.3rem;
     }
 
     .feature-card h3 {
-      font-size: 1.22rem;
-      margin-bottom: 0.65rem;
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
     }
 
     .feature-card p {
@@ -830,8 +963,8 @@
        ========================================= */
     .simulator-box {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
       padding: 2.5rem;
       box-shadow: var(--shadow-md);
       display: grid;
@@ -858,7 +991,7 @@
     }
 
     .form-group label {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
     }
 
@@ -866,7 +999,7 @@
       width: 100%;
       padding: 0.84rem 1rem;
       border-radius: 11px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--bg);
       color: var(--text);
       font-family: inherit;
@@ -887,9 +1020,9 @@
 
     .sim-receipt {
       background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.7rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -898,9 +1031,9 @@
     .receipt-line {
       display: flex;
       justify-content: space-between;
-      padding: 0.55rem 0;
+      padding: 0.58rem 0;
       font-size: 0.94rem;
-      border-bottom: 1px dashed var(--border);
+      border-bottom: 1px dashed var(--border-strong);
     }
 
     .receipt-grand {
@@ -909,7 +1042,7 @@
       align-items: center;
       padding-top: 1rem;
       margin-top: 0.5rem;
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 800;
       color: var(--primary);
     }
@@ -928,11 +1061,12 @@
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 2.15rem 1.55rem 1.85rem;
+      padding: 2.2rem 1.55rem 1.85rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
+      box-shadow: var(--shadow-sm);
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
@@ -959,8 +1093,8 @@
       white-space: nowrap;
       font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      padding: 0.3rem 0.9rem;
+      letter-spacing: 0.05em;
+      padding: 0.32rem 0.92rem;
       border-radius: 999px;
       color: #ffffff;
     }
@@ -974,7 +1108,7 @@
     }
 
     .plan-name {
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 800;
       margin-bottom: 0.4rem;
     }
@@ -1027,7 +1161,7 @@
       place-items: center;
       flex-shrink: 0;
       margin-top: 2px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
     }
 
@@ -1053,6 +1187,7 @@
       text-align: center;
       position: relative;
       overflow: hidden;
+      box-shadow: var(--shadow-sm);
       transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     }
 
@@ -1088,14 +1223,14 @@
     }
 
     .founder-card h3 {
-      font-size: 1.24rem;
+      font-size: 1.22rem;
       font-weight: 700;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
     }
 
     .founder-role {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       color: var(--accent);
       background: var(--accent-soft);
@@ -1126,11 +1261,12 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       overflow: hidden;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .faq-item.open {
       border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
     }
 
     .faq-question {
@@ -1179,8 +1315,8 @@
       grid-template-columns: 1fr 1.15fr;
       gap: 3rem;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
       padding: 3.25rem;
       box-shadow: var(--shadow-md);
     }
@@ -1251,7 +1387,7 @@
       padding: 0.82rem 1.25rem;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       box-shadow: 0 14px 32px rgba(22, 163, 74, 0.42);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
@@ -1265,10 +1401,10 @@
       position: absolute;
       bottom: 64px;
       left: 0;
-      width: 325px;
+      width: 330px;
       max-width: calc(100vw - 48px);
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
       overflow: hidden;
@@ -1316,7 +1452,7 @@
     .cta-banner {
       background: linear-gradient(135deg, #140836 0%, #3b0d82 55%, #ea580c 135%);
       color: #ffffff;
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
       padding: 4.5rem 2.5rem;
       text-align: center;
       box-shadow: var(--shadow-lg);
@@ -1368,7 +1504,7 @@
 
     .modal-box {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
       max-width: 680px;
       width: 100%;
@@ -1474,7 +1610,15 @@
     /* =========================================
        Responsive Rules
        ========================================= */
-    @media (max-width: 1140px) {
+    @media (max-width: 1180px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: grid;
+      }
+
       .pricing-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1493,18 +1637,23 @@
     }
 
     @media (max-width: 780px) {
-      .nav-links,
       .desktop-only {
         display: none;
       }
 
-      .mobile-toggle {
-        display: grid;
+      .brand-title {
+        font-size: 1.55rem;
+      }
+
+      .brand-mark {
+        width: 44px;
+        height: 44px;
       }
 
       .pricing-grid,
       .sim-row,
-      .footer-grid {
+      .footer-grid,
+      .pos-kpi-row {
         grid-template-columns: 1fr;
       }
 
@@ -1514,6 +1663,7 @@
 
       .trust-strip {
         gap: 0.75rem;
+        padding: 1rem;
       }
 
       .wa-floating-wrap {
@@ -1531,7 +1681,7 @@
       <a href="#top" class="brand" aria-label="KharidiX Smart POS & Business Platform">
         <span class="brand-mark">
           <!-- Custom KharidiX Shopping Bag + Growth Bars + Sparkle Emblem -->
-          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="kxViolet" x1="10" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#6d28d9" />
@@ -1542,35 +1692,29 @@
                 <stop offset="100%" stop-color="#fbbf24" />
               </linearGradient>
             </defs>
-            <!-- Bag Handle -->
             <path d="M22 18C22 12.5 26.5 8 32 8C37.5 8 42 12.5 42 18" stroke="url(#kxViolet)" stroke-width="4.5" stroke-linecap="round"/>
-            <!-- Bag Outline -->
             <path d="M16 18H46C48.5 18 50.5 20 50.2 22.5L47.5 48C47.2 51.2 44.5 53.5 41.3 53.5H20.7C17.5 53.5 14.8 51.2 14.5 48L11.8 22.5C11.5 20 13.5 18 16 18Z" stroke="url(#kxViolet)" stroke-width="4.5" stroke-linejoin="round"/>
-            <!-- K Stem & Diagonal Leg -->
             <path d="M22 23V37L34 24" fill="url(#kxViolet)"/>
             <path d="M33 34L44 49L37 52L27 38Z" fill="url(#kxViolet)"/>
-            <!-- Rising Orange Growth Bars -->
             <rect x="19" y="42" width="4" height="7" rx="1.2" fill="url(#kxOrange)"/>
             <rect x="24.5" y="39" width="4" height="10" rx="1.2" fill="url(#kxOrange)"/>
             <rect x="30" y="36" width="4" height="13" rx="1.2" fill="url(#kxOrange)"/>
-            <!-- Dynamic Orange Swoosh -->
             <path d="M16 42C24 31 38 25 51 22C42 29 28 35 16 42Z" fill="url(#kxOrange)"/>
-            <!-- Top Right 4-Point Sparkle -->
             <path d="M53 6L55 11L60 13L55 15L53 20L51 15L46 13L51 11L53 6Z" fill="url(#kxOrange)"/>
           </svg>
         </span>
         <span class="brand-wordmark">
           <span class="brand-title">Kharidi<span class="x-accent">X</span></span>
-          <span class="brand-sub">Smart POS & Business Platform</span>
+          <span class="brand-sub">Smart POS &amp; Business Platform</span>
         </span>
       </a>
 
-      <nav>
+      <nav aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="#tour">Product Tour</a></li>
           <li><a href="#features">Features</a></li>
           <li><a href="#gst-calculator">GST Demo</a></li>
-          <li><a href="#pricing">Pricing Plans</a></li>
+          <li><a href="#pricing">Pricing</a></li>
           <li><a href="#team">Founders</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -1608,7 +1752,7 @@
       <a href="#pricing" class="nav-item mobile-link">Pricing Plans</a>
       <a href="#team" class="nav-item mobile-link">Founders</a>
       <a href="#faq" class="nav-item mobile-link">FAQ</a>
-      <a href="#contact" class="nav-item mobile-link">Contact & Address</a>
+      <a href="#contact" class="nav-item mobile-link">Contact &amp; Address</a>
       <a href="https://clever-bill-web.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top:0.5rem;">
         Open App ↗
       </a>
@@ -1621,8 +1765,13 @@
       <div class="container hero-grid">
         <div class="hero-content">
           <span class="india-tag"><span class="live-dot"></span> Start 3-Day Full Trial @ ₹2 • Zero Limits</span>
-          <span class="hero-brand-kicker">KharidiX • Smart POS & Business Platform</span>
-          <h1>Smart <span class="highlight">GST Billing, POS</span> & Business Growth Built for Speed.</h1>
+
+          <div class="hero-brand-title">
+            <span>Kharidi<span class="x-hero">X</span></span>
+            <span class="hero-brand-pill">Smart POS Platform</span>
+          </div>
+
+          <h1>Smart <span class="highlight">GST Billing, POS</span> &amp; Business Growth Built for Speed.</h1>
           <p>Generate GST-compliant tax invoices in seconds, run lightning-fast barcode POS terminals, sync multi-branch inventory, and send WhatsApp bills across India with KharidiX.</p>
 
           <div class="hero-cta-group">
@@ -1639,11 +1788,11 @@
           <div class="trust-strip">
             <div class="trust-item">
               <strong>100% GST</strong>
-              <span>CGST, SGST & IGST</span>
+              <span>CGST, SGST &amp; IGST</span>
             </div>
             <div class="trust-item">
               <strong>Fast POS</strong>
-              <span>Barcode & Thermal Print</span>
+              <span>Barcode &amp; Thermal Print</span>
             </div>
             <div class="trust-item">
               <strong>WhatsApp</strong>
@@ -1653,71 +1802,91 @@
         </div>
 
         <!-- Animated Live App Demo Preview Card -->
-        <div class="app-preview-card">
-          <div class="preview-topbar">
-            <div class="window-dots">
-              <span style="background:#ef4444;"></span>
-              <span style="background:#f59e0b;"></span>
-              <span style="background:#10b981;"></span>
-            </div>
-            <a href="https://clever-bill-web.onrender.com" target="_blank" rel="noopener noreferrer" class="preview-launch-pill">
-              Open App ↗
-            </a>
-          </div>
-
-          <div class="preview-body">
-            <div class="scan-banner">
-              <div class="scan-beam"></div>
-              <span id="liveTickerText">● KharidiX POS: Barcode Scan Ready (GST Auto-Sync)</span>
-              <span>INSTANT</span>
+        <div class="app-preview-wrap">
+          <div class="app-preview-card">
+            <div class="preview-topbar">
+              <div class="preview-title-group">
+                <div class="window-dots">
+                  <span style="background:#ef4444;"></span>
+                  <span style="background:#f59e0b;"></span>
+                  <span style="background:#10b981;"></span>
+                </div>
+                <span class="terminal-tag">KharidiX POS • Terminal #01</span>
+              </div>
+              <a href="https://clever-bill-web.onrender.com" target="_blank" rel="noopener noreferrer" class="preview-launch-pill">
+                Open App ↗
+              </a>
             </div>
 
-            <div class="invoice-header">
-              <div>
-                <span style="font-size:0.78rem; color:var(--text-muted); display:block;">TAX INVOICE #KX-2026-084</span>
-                <strong style="font-size:1.05rem;">Shree Ganesh Traders</strong>
-                <span style="font-size:0.8rem; color:var(--text-muted); display:block;">GSTIN: 27AABCS1429B1Z5</span>
+            <div class="preview-body">
+              <div class="pos-kpi-row">
+                <div class="pos-kpi-box">
+                  <span>Today's Sales</span>
+                  <strong class="tabular">₹48,920</strong>
+                </div>
+                <div class="pos-kpi-box">
+                  <span>Invoices</span>
+                  <strong class="tabular">64 Bills</strong>
+                </div>
+                <div class="pos-kpi-box">
+                  <span>Cloud Sync</span>
+                  <strong style="color:var(--secondary);">● Live</strong>
+                </div>
               </div>
-              <span class="status-paid">PAID • UPI</span>
-            </div>
 
-            <table class="invoice-table">
-              <thead>
-                <tr>
-                  <th>Item & HSN</th>
-                  <th>Qty</th>
-                  <th>GST</th>
-                  <th>Amount</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Wireless Barcode Scanner <small style="color:var(--text-muted); display:block;">HSN: 8471</small></td>
-                  <td>2</td>
-                  <td>18%</td>
-                  <td>₹5,000.00</td>
-                </tr>
-                <tr>
-                  <td>Thermal Receipt Rolls (Pack) <small style="color:var(--text-muted); display:block;">HSN: 4811</small></td>
-                  <td>5</td>
-                  <td>12%</td>
-                  <td>₹1,500.00</td>
-                </tr>
-              </tbody>
-            </table>
+              <div class="scan-banner">
+                <div class="scan-beam"></div>
+                <span id="liveTickerText">● KharidiX POS: Barcode Scan Ready (GST Auto-Sync)</span>
+                <span>INSTANT</span>
+              </div>
 
-            <div class="invoice-summary">
-              <div class="summary-row">
-                <span>Taxable Value</span>
-                <span>₹6,500.00</span>
+              <div class="invoice-header">
+                <div>
+                  <span style="font-size:0.76rem; color:var(--text-muted); display:block;">TAX INVOICE #KX-2026-084</span>
+                  <strong style="font-size:1.04rem;">Shree Ganesh Traders</strong>
+                  <span style="font-size:0.79rem; color:var(--text-muted); display:block;">GSTIN: 27AABCS1429B1Z5</span>
+                </div>
+                <span class="status-paid">PAID • UPI</span>
               </div>
-              <div class="summary-row">
-                <span>CGST + SGST</span>
-                <span>₹1,080.00</span>
-              </div>
-              <div class="summary-row total">
-                <span>Grand Total</span>
-                <span>₹7,580.00</span>
+
+              <table class="invoice-table tabular">
+                <thead>
+                  <tr>
+                    <th>Item &amp; HSN</th>
+                    <th>Qty</th>
+                    <th>GST</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Wireless Barcode Scanner <small style="color:var(--text-muted); display:block;">HSN: 8471</small></td>
+                    <td>2</td>
+                    <td>18%</td>
+                    <td>₹5,000.00</td>
+                  </tr>
+                  <tr>
+                    <td>Thermal Receipt Rolls (Pack) <small style="color:var(--text-muted); display:block;">HSN: 4811</small></td>
+                    <td>5</td>
+                    <td>12%</td>
+                    <td>₹1,500.00</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="invoice-summary tabular">
+                <div class="summary-row">
+                  <span>Taxable Value</span>
+                  <span>₹6,500.00</span>
+                </div>
+                <div class="summary-row">
+                  <span>CGST + SGST</span>
+                  <span>₹1,080.00</span>
+                </div>
+                <div class="summary-row total">
+                  <span>Grand Total</span>
+                  <span>₹7,580.00</span>
+                </div>
               </div>
             </div>
           </div>
@@ -1730,7 +1899,7 @@
       <div class="container">
         <div class="section-header reveal">
           <span class="pill-badge">Visual Product Tour</span>
-          <h2>Built for modern retail counters & business owners</h2>
+          <h2>Built for modern retail counters &amp; business owners</h2>
           <p>Experience effortless counter checkouts, instant barcode billing, and multi-branch inventory sync with KharidiX.</p>
         </div>
 
@@ -1752,7 +1921,7 @@
               <span class="showcase-badge">Multi-Branch Sync</span>
             </div>
             <div class="showcase-body">
-              <h3>Unlimited Branches & Staff Accounts</h3>
+              <h3>Unlimited Branches &amp; Staff Accounts</h3>
               <p>Every sale automatically syncs inventory across branches and staff logins with real-time low-stock alerts.</p>
             </div>
           </article>
@@ -1760,10 +1929,10 @@
           <article class="showcase-card reveal">
             <div class="showcase-img-wrap">
               <img src="https://images.unsplash.com/photo-1710367847938-c92cf56a7a9b?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Business owner reviewing cloud accounting dashboard on laptop" loading="lazy" />
-              <span class="showcase-badge">WhatsApp & Cloud Backups</span>
+              <span class="showcase-badge">WhatsApp &amp; Cloud Backups</span>
             </div>
             <div class="showcase-body">
-              <h3>WhatsApp Billing & GST Compliance</h3>
+              <h3>WhatsApp Billing &amp; GST Compliance</h3>
               <p>Send digital GST invoices directly on customer WhatsApp while keeping automated cloud backups and GSTR reports.</p>
             </div>
           </article>
@@ -1790,7 +1959,7 @@
                 <line x1="16" y1="17" x2="8" y2="17"></line>
               </svg>
             </div>
-            <h3>Unlimited Products & Invoices</h3>
+            <h3>Unlimited Products &amp; Invoices</h3>
             <p>Create unlimited B2B and B2C GST tax invoices with automatic CGST, SGST, IGST calculation and HSN/SAC codes.</p>
           </article>
 
@@ -1824,7 +1993,7 @@
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
               </svg>
             </div>
-            <h3>WhatsApp Billing & Cloud Backups</h3>
+            <h3>WhatsApp Billing &amp; Cloud Backups</h3>
             <p>Share instant PDF receipts on WhatsApp with automatic cloud backups keeping your accounting data 100% safe.</p>
           </article>
 
@@ -1834,8 +2003,8 @@
                 <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
               </svg>
             </div>
-            <h3>Advanced Reports & GST Compliance</h3>
-            <p>Download clean GSTR-ready sales, purchase, party ledger, and profit & loss reports for effortless tax filing.</p>
+            <h3>Advanced Reports &amp; GST Compliance</h3>
+            <p>Download clean GSTR-ready sales, purchase, party ledger, and profit &amp; loss reports for effortless tax filing.</p>
           </article>
 
           <article class="feature-card reveal">
@@ -1870,11 +2039,11 @@
             <div class="sim-row">
               <div class="form-group">
                 <label for="unitPrice">Unit Price (₹)</label>
-                <input type="number" id="unitPrice" class="form-control" value="2500" min="0" />
+                <input type="number" id="unitPrice" class="form-control tabular" value="2500" min="0" />
               </div>
               <div class="form-group">
                 <label for="quantity">Quantity</label>
-                <input type="number" id="quantity" class="form-control" value="2" min="1" />
+                <input type="number" id="quantity" class="form-control tabular" value="2" min="1" />
               </div>
             </div>
 
@@ -1899,9 +2068,9 @@
             </div>
           </div>
 
-          <div class="sim-receipt">
+          <div class="sim-receipt tabular">
             <div>
-              <h3 style="margin-bottom:0.25rem;" id="previewItemTitle">Retail Electronics Item</h3>
+              <h3 style="margin-bottom:0.25rem;" id="previewItemTitle">Retail Electronics Item (×2)</h3>
               <span style="font-size:0.82rem; color:var(--text-muted); display:block; margin-bottom:1rem;">Live Tax Breakdown</span>
 
               <div class="receipt-line">
@@ -1952,16 +2121,16 @@
             <div>
               <h3 class="plan-name">3-Day Trial</h3>
               <p class="plan-desc">One-time ₹2 verification • Full access to all features for 3 days</p>
-              <div class="plan-price">₹2 <span>/ 3 days</span></div>
+              <div class="plan-price tabular">₹2 <span>/ 3 days</span></div>
 
               <ul class="plan-features">
                 <li><span class="check-circle">✓</span> Full Access to All Features</li>
-                <li><span class="check-circle">✓</span> Unlimited Products & Invoices</li>
-                <li><span class="check-circle">✓</span> Unlimited Branches & Staff Accounts</li>
+                <li><span class="check-circle">✓</span> Unlimited Products &amp; Invoices</li>
+                <li><span class="check-circle">✓</span> Unlimited Branches &amp; Staff Accounts</li>
                 <li><span class="check-circle">✓</span> KharidiX Fast POS Terminal</li>
                 <li><span class="check-circle">✓</span> Multi-Branch Inventory Sync</li>
-                <li><span class="check-circle">✓</span> WhatsApp Billing & Cloud Backups</li>
-                <li><span class="check-circle">✓</span> Advanced Reports & GST Compliance</li>
+                <li><span class="check-circle">✓</span> WhatsApp Billing &amp; Cloud Backups</li>
+                <li><span class="check-circle">✓</span> Advanced Reports &amp; GST Compliance</li>
                 <li><span class="check-circle">✓</span> Priority Support</li>
               </ul>
             </div>
@@ -1976,16 +2145,16 @@
             <div>
               <h3 class="plan-name">1 Month Plan</h3>
               <p class="plan-desc">Monthly plan • Full access to all features</p>
-              <div class="plan-price">₹299 <span>/ month</span></div>
+              <div class="plan-price tabular">₹299 <span>/ month</span></div>
 
               <ul class="plan-features">
                 <li><span class="check-circle">✓</span> Full Access to All Features</li>
-                <li><span class="check-circle">✓</span> Unlimited Products & Invoices</li>
-                <li><span class="check-circle">✓</span> Unlimited Branches & Staff Accounts</li>
+                <li><span class="check-circle">✓</span> Unlimited Products &amp; Invoices</li>
+                <li><span class="check-circle">✓</span> Unlimited Branches &amp; Staff Accounts</li>
                 <li><span class="check-circle">✓</span> KharidiX Fast POS Terminal</li>
                 <li><span class="check-circle">✓</span> Multi-Branch Inventory Sync</li>
-                <li><span class="check-circle">✓</span> WhatsApp Billing & Cloud Backups</li>
-                <li><span class="check-circle">✓</span> Advanced Reports & GST Compliance</li>
+                <li><span class="check-circle">✓</span> WhatsApp Billing &amp; Cloud Backups</li>
+                <li><span class="check-circle">✓</span> Advanced Reports &amp; GST Compliance</li>
                 <li><span class="check-circle">✓</span> Priority Support</li>
               </ul>
             </div>
@@ -2001,16 +2170,16 @@
             <div>
               <h3 class="plan-name">3 Months Plan</h3>
               <p class="plan-desc">Quarterly plan • Full access to all features • Save ₹98</p>
-              <div class="plan-price">₹799 <span>/ 3 months</span></div>
+              <div class="plan-price tabular">₹799 <span>/ 3 months</span></div>
 
               <ul class="plan-features">
                 <li><span class="check-circle">✓</span> Full Access to All Features</li>
-                <li><span class="check-circle">✓</span> Unlimited Products & Invoices</li>
-                <li><span class="check-circle">✓</span> Unlimited Branches & Staff Accounts</li>
+                <li><span class="check-circle">✓</span> Unlimited Products &amp; Invoices</li>
+                <li><span class="check-circle">✓</span> Unlimited Branches &amp; Staff Accounts</li>
                 <li><span class="check-circle">✓</span> KharidiX Fast POS Terminal</li>
                 <li><span class="check-circle">✓</span> Multi-Branch Inventory Sync</li>
-                <li><span class="check-circle">✓</span> WhatsApp Billing & Cloud Backups</li>
-                <li><span class="check-circle">✓</span> Advanced Reports & GST Compliance</li>
+                <li><span class="check-circle">✓</span> WhatsApp Billing &amp; Cloud Backups</li>
+                <li><span class="check-circle">✓</span> Advanced Reports &amp; GST Compliance</li>
                 <li><span class="check-circle">✓</span> Priority Support</li>
               </ul>
             </div>
@@ -2025,16 +2194,16 @@
             <div>
               <h3 class="plan-name">6 Months Plan</h3>
               <p class="plan-desc">Half-yearly plan • Full access to all features • Save ₹294</p>
-              <div class="plan-price">₹1,500 <span>/ 6 months</span></div>
+              <div class="plan-price tabular">₹1,500 <span>/ 6 months</span></div>
 
               <ul class="plan-features">
                 <li><span class="check-circle">✓</span> Full Access to All Features</li>
-                <li><span class="check-circle">✓</span> Unlimited Products & Invoices</li>
-                <li><span class="check-circle">✓</span> Unlimited Branches & Staff Accounts</li>
+                <li><span class="check-circle">✓</span> Unlimited Products &amp; Invoices</li>
+                <li><span class="check-circle">✓</span> Unlimited Branches &amp; Staff Accounts</li>
                 <li><span class="check-circle">✓</span> KharidiX Fast POS Terminal</li>
                 <li><span class="check-circle">✓</span> Multi-Branch Inventory Sync</li>
-                <li><span class="check-circle">✓</span> WhatsApp Billing & Cloud Backups</li>
-                <li><span class="check-circle">✓</span> Advanced Reports & GST Compliance</li>
+                <li><span class="check-circle">✓</span> WhatsApp Billing &amp; Cloud Backups</li>
+                <li><span class="check-circle">✓</span> Advanced Reports &amp; GST Compliance</li>
                 <li><span class="check-circle">✓</span> Priority Support</li>
               </ul>
             </div>
@@ -2051,8 +2220,8 @@
     <section id="team" class="section section-alt">
       <div class="container">
         <div class="section-header reveal">
-          <span class="pill-badge">Founders & Developers</span>
-          <h2>Developed & Owned by Four Co-Founders</h2>
+          <span class="pill-badge">Founders &amp; Developers</span>
+          <h2>Developed &amp; Owned by Four Co-Founders</h2>
           <p>KharidiX is built from the ground up by four co-founders and software developers passionate about empowering Indian shopkeepers and enterprises with effortless digital accounting.</p>
         </div>
 
@@ -2060,28 +2229,28 @@
           <article class="founder-card reveal">
             <div class="founder-monogram">KK</div>
             <h3>Kantilal Kamble</h3>
-            <span class="founder-role">Co-Founder & Developer</span>
+            <span class="founder-role">Co-Founder &amp; Developer</span>
             <p>Full-stack software architect driving product vision, GST engine accuracy, and seamless cloud performance.</p>
           </article>
 
           <article class="founder-card reveal">
             <div class="founder-monogram">NB</div>
             <h3>Nirmal Bhivsane</h3>
-            <span class="founder-role">Co-Founder & Developer</span>
+            <span class="founder-role">Co-Founder &amp; Developer</span>
             <p>Core platform engineer focused on POS billing workflows, inventory automation, and system reliability.</p>
           </article>
 
           <article class="founder-card reveal">
             <div class="founder-monogram">RK</div>
             <h3>Rohini Kore</h3>
-            <span class="founder-role">Co-Founder & Developer</span>
+            <span class="founder-role">Co-Founder &amp; Developer</span>
             <p>Product designer and frontend developer crafting intuitive billing interfaces and smooth user experiences.</p>
           </article>
 
           <article class="founder-card reveal">
             <div class="founder-monogram">DK</div>
             <h3>Dharmanath Kadam</h3>
-            <span class="founder-role">Co-Founder & Developer</span>
+            <span class="founder-role">Co-Founder &amp; Developer</span>
             <p>Backend systems and accounting ledger specialist ensuring secure financial data and GSTR reporting.</p>
           </article>
         </div>
@@ -2104,7 +2273,7 @@
               <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="faq-answer">
-              Our ₹2 one-time verification trial unlocks 100% of KharidiX features for 3 days with zero limits—including Unlimited Products & Invoices, Fast POS Terminal, Multi-Branch Inventory Sync, WhatsApp Billing, and GST Reports.
+              Our ₹2 one-time verification trial unlocks 100% of KharidiX features for 3 days with zero limits—including Unlimited Products &amp; Invoices, Fast POS Terminal, Multi-Branch Inventory Sync, WhatsApp Billing, and GST Reports.
             </div>
           </div>
 
@@ -2124,7 +2293,7 @@
               <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="faq-answer">
-              Yes! Every subscription plan (1 Month ₹299, 3 Months ₹799, and 6 Months ₹1,500) includes Unlimited Branches & Staff Accounts with live multi-branch inventory sync.
+              Yes! Every subscription plan (1 Month ₹299, 3 Months ₹799, and 6 Months ₹1,500) includes Unlimited Branches &amp; Staff Accounts with live multi-branch inventory sync.
             </div>
           </div>
 
@@ -2147,7 +2316,7 @@
         <div class="contact-grid reveal">
           <div class="contact-details">
             <div>
-              <span class="pill-badge">Contact & Headquarters</span>
+              <span class="pill-badge">Contact &amp; Headquarters</span>
               <h2 style="font-size: clamp(1.85rem, 3.2vw, 2.4rem); margin-bottom: 0.9rem;">Get in touch with the KharidiX team</h2>
               <p style="color: var(--text-muted); margin-bottom: 2rem;">Connect directly with our co-founders and engineering team for personalized onboarding, custom POS setups, or support.</p>
 
@@ -2174,7 +2343,7 @@
                     </svg>
                   </span>
                   <div>
-                    <strong style="display:block; font-size:0.95rem;">Phone & WhatsApp Support</strong>
+                    <strong style="display:block; font-size:0.95rem;">Phone &amp; WhatsApp Support</strong>
                     <a href="tel:+919359986921" style="color:var(--whatsapp); font-size:0.95rem; font-weight:600; display:block;">
                       +91 9359986921
                     </a>
@@ -2232,9 +2401,9 @@
                 <label for="businessType">Business Category</label>
                 <select id="businessType" class="form-control">
                   <option value="Retail / Kirana">Retail / Kirana Store</option>
-                  <option value="Electronics / Mobile">Electronics & Mobile</option>
-                  <option value="Wholesale / Distribution">Wholesale & Distribution</option>
-                  <option value="Pharma / Medical">Pharma & Medical</option>
+                  <option value="Electronics / Mobile">Electronics &amp; Mobile</option>
+                  <option value="Wholesale / Distribution">Wholesale &amp; Distribution</option>
+                  <option value="Pharma / Medical">Pharma &amp; Medical</option>
                   <option value="Services / Agency">Services / Agency</option>
                 </select>
               </div>
@@ -2258,7 +2427,7 @@
       <div class="container">
         <div class="cta-banner reveal">
           <h2>Start Your 3-Day Full Trial on KharidiX for Just ₹2</h2>
-          <p>Access KharidiX Smart POS & Business Platform from desktop, tablet, or mobile—built by Kantilal Kamble, Nirmal Bhivsane, Rohini Kore & Dharmanath Kadam.</p>
+          <p>Access KharidiX Smart POS &amp; Business Platform from desktop, tablet, or mobile—built by Kantilal Kamble, Nirmal Bhivsane, Rohini Kore &amp; Dharmanath Kadam.</p>
           <a href="https://clever-bill-web.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-white">
             Open App ↗
           </a>
@@ -2273,7 +2442,7 @@
         <div>
           <a href="#top" class="brand" style="margin-bottom:0.95rem;">
             <span class="brand-mark">
-              <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M22 18C22 12.5 26.5 8 32 8C37.5 8 42 12.5 42 18" stroke="#4c1d95" stroke-width="4.5" stroke-linecap="round"/>
                 <path d="M16 18H46C48.5 18 50.5 20 50.2 22.5L47.5 48C47.2 51.2 44.5 53.5 41.3 53.5H20.7C17.5 53.5 14.8 51.2 14.5 48L11.8 22.5C11.5 20 13.5 18 16 18Z" stroke="#4c1d95" stroke-width="4.5" stroke-linejoin="round"/>
                 <path d="M22 23V37L34 24" fill="#4c1d95"/>
@@ -2287,10 +2456,10 @@
             </span>
             <span class="brand-wordmark">
               <span class="brand-title">Kharidi<span class="x-accent">X</span></span>
-              <span class="brand-sub">Smart POS & Business Platform</span>
+              <span class="brand-sub">Smart POS &amp; Business Platform</span>
             </span>
           </a>
-          <p style="max-width:320px;">Smart GST Billing, Fast POS Terminal & Multi-Branch Accounting Platform crafted for Indian businesses.</p>
+          <p style="max-width:320px;">Smart GST Billing, Fast POS Terminal &amp; Multi-Branch Accounting Platform crafted for Indian businesses.</p>
         </div>
 
         <div>
@@ -2298,20 +2467,20 @@
           <ul class="footer-links">
             <li><a href="#tour">Product Tour</a></li>
             <li><a href="#pricing">Pricing Plans</a></li>
-            <li><a href="#team">Founders & Developers</a></li>
+            <li><a href="#team">Founders &amp; Developers</a></li>
             <li><a href="#faq">FAQ</a></li>
             <li><button type="button" data-modal="privacyModal">Privacy Policy</button></li>
-            <li><button type="button" data-modal="termsModal">Terms & Conditions</button></li>
+            <li><button type="button" data-modal="termsModal">Terms &amp; Conditions</button></li>
           </ul>
         </div>
 
         <div>
-          <div class="footer-heading">Co-Founders & Developers</div>
+          <div class="footer-heading">Co-Founders &amp; Developers</div>
           <p>Kantilal Kamble<br />Nirmal Bhivsane<br />Rohini Kore<br />Dharmanath Kadam</p>
         </div>
 
         <div>
-          <div class="footer-heading">Address & Contact</div>
+          <div class="footer-heading">Address &amp; Contact</div>
           <p>Jalihal, Tal. Mangalwedha,<br />Dist. Solapur, Maharashtra, India<br /><br />
           Phone / WhatsApp: <a href="tel:+919359986921" style="color:var(--whatsapp); font-weight:600;">+91 9359986921</a><br />
           <a href="mailto:kantilalkamble73@gmail.com" style="color:var(--primary); font-weight:600;">kantilalkamble73@gmail.com</a></p>
@@ -2319,7 +2488,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 KharidiX — Smart POS & Business Platform. All rights reserved.</p>
+        <p>© 2026 KharidiX — Smart POS &amp; Business Platform. All rights reserved.</p>
         <a href="https://clever-bill-web.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="min-height:40px; padding:0.5rem 1.15rem;">
           Open App ↗
         </a>
@@ -2366,7 +2535,7 @@
       </div>
       <div class="modal-content">
         <p><strong>Effective Date:</strong> December 30, 2026</p>
-        <h4>1. Data Ownership & Security</h4>
+        <h4>1. Data Ownership &amp; Security</h4>
         <p>Your business invoices, customer records, GSTIN details, and inventory ledgers remain 100% owned by your business. KharidiX uses encrypted cloud connections to safeguard your financial records.</p>
         <h4>2. Information We Collect</h4>
         <p>We collect account registration details, business profile information, and billing records solely to provide GST invoicing, POS checkout, and accounting reports inside the KharidiX platform.</p>
@@ -2380,7 +2549,7 @@
   <div class="modal-backdrop" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="termsTitle">Terms & Conditions — KharidiX</h3>
+        <h3 id="termsTitle">Terms &amp; Conditions — KharidiX</h3>
         <button type="button" class="icon-btn close-modal" aria-label="Close modal">✕</button>
       </div>
       <div class="modal-content">
@@ -2480,7 +2649,7 @@
       const totalTax = (subtotal * rate) / 100;
       const grandTotal = subtotal + totalTax;
 
-      document.getElementById('previewItemTitle').textContent = `name(×{qty})`;
+      document.getElementById('previewItemTitle').textContent = `${name} (×${qty})`;
       document.getElementById('subTotalOut').textContent = formatINR(subtotal);
 
       const cgstRow = document.getElementById('cgstRow');
@@ -2577,6 +2746,14 @@
       document.getElementById('waUserPhone').focus();
     });
 
+    // Close modals and WhatsApp widget on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        waChatCard.classList.remove('open');
+      }
+    });
+
     waQuickForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const userPhone = document.getElementById('waUserPhone').value.trim();
@@ -2599,5 +2776,3 @@
   </script>
 </body>
 </html>
-
-
