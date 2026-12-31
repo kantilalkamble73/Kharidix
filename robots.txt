@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://onrender.com
+Sitemap: https://kharidix.onrender.com/sitemap.xml
